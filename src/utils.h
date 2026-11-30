@@ -6,6 +6,12 @@
 
 void free_map(Map* map);
 void free_enemies(Enemy** enemies, int quantity);
-Vector2 tileToPosition(Vector2 coord, Vector2 margin, int tile_size);
+Vector2 tileToPosition(Vector2 coord, Vector2 margin, int scale);
+Vector2 getSpritePosition(int sprite_n);
+bool checkOverlap(Rectangle player, Rectangle target);
+bool checkRayCollision(Vector2 origin, Vector2 ray_dir, Rectangle target, Vector2* collision_point, Vector2* collision_normal, float* t_near_hit);
+bool checkPlayerCollision(Player* player, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time);
+bool checkEnemyCollision(Enemy* enemy, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time);
+
 
 #endif

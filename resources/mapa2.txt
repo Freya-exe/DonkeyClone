@@ -1,5 +1,5 @@
                               
-         d      f      d      
+         d  p   f      d      
          hzzzzzzzzzzzzzh      
          h             h      
      d   s             s   d  
@@ -23,7 +23,7 @@
  d     s             s      d 
  hzzzzzzzzzzzzzzzzzzzzzzzzzzh 
  h                          h 
- s        z        p        s 
+ s        z                 s 
 zzzzzzzzzzzzz   zzzzzzzzzzzzzz
                               
                               

@@ -7,8 +7,6 @@
 #include <string.h>
 #include <time.h>
 
-#define MAX_MAPS 10
-
 int main()
 {
 
@@ -40,55 +38,20 @@ int main()
 	
 	SetTargetFPS(TARGET_FPS);
 
-	Texture2D tileset = LoadTexture("tileset.png");
-
 	int current_screen = TITLE;
 	int winner = 0;
 	int quit = 0;
 	int pause = 0;
 
 	int scale = 2;
-	int tile_size = 16;
 
-	int map_num = 0;
-	int map_exists = 1;
 	int cur_map = 0;
+	int map_num = 0;
 
-	Map** maps = (Map**)malloc(MAX_MAPS*sizeof(maps));
+	Map** maps = create_maps(scale, &map_num);
 
-	for (int i = 0; i < MAX_MAPS; i++){
-
-		maps[i] = (Map*)malloc(sizeof(Map));
-
-	}
-
-	do{
-
-		char map_name[10];
-
-		snprintf(map_name, sizeof(map_name), "%s%d", "mapa", map_num+1);
-		strcat(map_name, ".txt");
-		
-		FILE* map_file = fopen(map_name, "r");
-
-		if (map_file == NULL){
-
-			map_exists = 0;
-
-		} else{
-
-			maps[map_num] = read_map(map_file, tile_size, scale);
-
-			map_num++;
-
-		}
-
-	} while(map_exists);
-
-	printf("map qty: %d\n", map_num);
-
-	Player* player = makePlayer(maps[cur_map]->spawn_pos, tile_size, scale);
-	Enemy** enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, tile_size, scale);
+	Player* player = makePlayer(maps[cur_map]->spawn_pos, scale);
+	Enemy** enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
 
 	RankingItem* ranking = makeRanking(TAM_RANKING);
 	
@@ -134,7 +97,7 @@ int main()
 					cur_map = 0;
 				}
 
-				enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, tile_size, scale);
+				enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
 
 
 				// reset positions 
@@ -180,7 +143,7 @@ int main()
 					
 					handlePlayerMovement(player, maps[cur_map], delta_time);
 					
-					drawEntity(player->hitbox, tileset, tile_size * 3);
+					drawPlayer(player);
 
 					current_music = music[rand_music_num];
 
@@ -191,7 +154,7 @@ int main()
 					for (int i = 0; i < maps[cur_map]->enemies_quantity; i++)
 					{
 						handleEnemyMovement(enemies[i], maps[cur_map], delta_time);
-						drawEntity(enemies[i]->hitbox, tileset, tile_size * 4);
+						drawEnemy(enemies[i]);
 
 						if (checkOverlap(player->hitbox, enemies[i]->hitbox)) {
 							current_screen = ENDING;
@@ -206,7 +169,7 @@ int main()
 
 					// mudar mapa, map->porta deve ter uma nova localizacao baseada no proximo mapa
 					// player e inimigos devem ir para suas posicoes iniciais do novo mapa...
-					if (checkOverlap(player->hitbox, (Rectangle){maps[cur_map]->door_pos.x, maps[cur_map]->door_pos.y, tile_size*scale, tile_size*scale}))
+					if (checkOverlap(player->hitbox, (Rectangle){maps[cur_map]->door_pos.x, maps[cur_map]->door_pos.y, 16*scale, 16*scale}))
 					{
 						TraceLog(LOG_INFO, "Chegou na porta! x: %.2f, y: %.2f\n", maps[cur_map]->door_pos.x, maps[cur_map]->door_pos.y);
 
@@ -217,9 +180,9 @@ int main()
 
 							cur_map++;
 
-							player = makePlayer(maps[cur_map]->spawn_pos, tile_size, scale);
+							player = makePlayer(maps[cur_map]->spawn_pos, scale);
 							
-							enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, tile_size, scale);
+							enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
 
 							PlaySound(sounds[0]);
 

@@ -7,14 +7,16 @@
 
 #define MOVE_SPEED 150
 #define GRAVITY 150
+#define TILE_SIZE 16
 
-Player* makePlayer(Vector2 pos, float tile_size, int scale) {
+Player* makePlayer(Vector2 pos, int scale) {
 	Player* p = malloc(sizeof(Player));
 
-	p->size = tile_size * scale * 0.75;
+	p->size = TILE_SIZE * scale * 0.75;
 	p->pos.x = pos.x;
 	p->pos.y = pos.y;
 	p->velocity = (Vector2){0, 0};
+	p->facing_dir = 1;
 	p->can_climb = 0;
 	p->hitbox = (Rectangle){pos.x, pos.y, p->size, p->size};
 	return p;
@@ -28,9 +30,9 @@ void handlePlayerMovement(Player* player, Map* map, float delta_time)
 	player->velocity.y = 0;
 
 	// movement input
-	if (IsKeyDown(KEY_RIGHT)) player->velocity.x = MOVE_SPEED;
+	if (IsKeyDown(KEY_RIGHT)) { player->velocity.x = MOVE_SPEED; player->facing_dir = 1; }
 	if (IsKeyDown(KEY_DOWN) && player->can_climb) player->velocity.y = MOVE_SPEED;
-	if (IsKeyDown(KEY_LEFT)) player->velocity.x = -MOVE_SPEED;
+	if (IsKeyDown(KEY_LEFT)) { player->velocity.x = -MOVE_SPEED; player->facing_dir = -1; }
 	if (IsKeyDown(KEY_UP) && player->can_climb) player->velocity.y = -MOVE_SPEED;
 	if (!player->can_climb) player->velocity.y = GRAVITY;
 

@@ -3,11 +3,13 @@
 #include <stdio.h>
 #include <math.h>
 #include "game.h"
+#include "utils.h"
 
 #define MOVE_SPEED 150
 #define GRAVITY 150
+#define TILE_SIZE 16
 
-Enemy** makeEnemies(Vector2* positions, int quantity, float tile_size, int scale){
+Enemy** makeEnemies(Vector2* positions, int quantity, int scale){
 
     Enemy** enemies = (Enemy**)malloc(quantity * sizeof(Enemy*));
 
@@ -19,15 +21,15 @@ Enemy** makeEnemies(Vector2* positions, int quantity, float tile_size, int scale
 
         enemies[i]->spawn_pos = positions[i];
 
-        enemies[i]->size = tile_size * scale;
+        enemies[i]->size = TILE_SIZE * scale;
 
         enemies[i]->velocity = (Vector2){ MOVE_SPEED, 0 };
 
         enemies[i]->hitbox = (Rectangle){
             positions[i].x,
             positions[i].y,
-            tile_size*scale,
-            tile_size*scale
+            TILE_SIZE*scale,
+            TILE_SIZE*scale
         };
 
     }

@@ -3,6 +3,8 @@
 #include "utils.h"
 #include <stdio.h>
 
+#define TILE_SIZE 16
+
 void free_map(Map* map){
 
     for (int i = 0; i < map->resolution.x; i++)
@@ -27,11 +29,18 @@ void free_enemies(Enemy** enemies, int quantity){
 
 }
 
-Vector2 tileToPosition(Vector2 coord, Vector2 margin, int tile_size){
+Vector2 tileToPosition(Vector2 coord, Vector2 margin, int scale){
 
-    Vector2 position = {margin.x + coord.x * tile_size, margin.y + coord.y * tile_size};
+    Vector2 position = {margin.x + coord.x * TILE_SIZE * scale, margin.y + coord.y * TILE_SIZE * scale};
 
     return position;
+	
+}
+
+Vector2 getSpritePosition(int sprite_n){
+
+	return (Vector2){ ((TILE_SIZE + 2) * sprite_n) + 1, 1 };
+
 }
 
 bool checkOverlap(Rectangle player, Rectangle target){
@@ -73,9 +82,6 @@ bool checkRayCollision(Vector2 origin, Vector2 ray_dir, Rectangle target, Vector
 
 	collision_point->x = origin.x + (*t_near_hit) * (ray_dir.x - origin.x);
 	collision_point->y = origin.y + (*t_near_hit) * (ray_dir.y - origin.y);
-
-	//collision_point->x = origin.x + (*t_near_hit) * (ray_dir.x);
-	//collision_point->y = origin.y + (*t_near_hit) * (ray_dir.y);
 
 	if (t_near.x > t_near.y)
 		if (ray_dir.x - origin.x < 0) 

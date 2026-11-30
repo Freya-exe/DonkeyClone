@@ -32,8 +32,10 @@ typedef struct player {
 	Vector2 pos;
 	float size;
 	Vector2 velocity;
+	int facing_dir;
 	int can_climb;
 	Rectangle hitbox;
+
 } Player;
 
 typedef struct map {
@@ -87,19 +89,19 @@ enum {
 	QUIT
 };
 
-Player* makePlayer(Vector2 pos, float tile_size, int scale);
-Enemy** makeEnemies(Vector2* pos, int quantity, float tile_size, int scale);
-Map* read_map(FILE* map_file, int tile_size, int scale);
-void createMapTexture(Map* map, Vector2 margin, int tile_size, int scale);
+Player* makePlayer(Vector2 pos, int scale);
+Enemy** makeEnemies(Vector2* pos, int quantity, int scale);
+Map* read_map(FILE* map_file, int scale);
+Map** create_maps(int scale, int* map_num);
+void createMapTexture(Map* map, Vector2 margin, int scale);
 
 void drawMenu();
 void handleScreenSelection(int *current_screen);
 
-void drawEntity(Rectangle entity_hitbox, Texture2D tileset, int tile_x);
-bool checkOverlap(Rectangle player, Rectangle target);
-bool checkRayCollision(Vector2 origin, Vector2 ray_dir, Rectangle target, Vector2* collision_point, Vector2* collision_normal, float* t_near_hit);
-bool checkPlayerCollision(Player* player, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time);
-bool checkEnemyCollision(Enemy* enemy, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time);
+void drawTile(Vector2 tile_position, Texture2D tileset, Vector2 src_position, int scale);
+void drawEntity(Rectangle entity_hitbox, int dir, Vector2 src_position);
+void drawPlayer(Player* player);
+void drawEnemy(Enemy* enemy);
 void handlePlayerMovement(Player* p, Map* map, float delta_time);
 void handleEnemyMovement(Enemy* enemy, Map* map, float delta_time);
 

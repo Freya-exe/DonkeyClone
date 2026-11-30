@@ -2,13 +2,16 @@
 #include "game.h"
 #include "utils.h"
 #include <stdio.h>
+#include <string.h>
 #include <stdlib.h>
 #include "resource_dir.h"
 
 #define SCREEN_WIDTH 1920
 #define SCREEN_HEIGHT 1080
+#define MAX_MAPS 10
+#define TILE_SIZE 16
 
-Map *read_map(FILE* map_file, int tile_size, int scale){
+Map *read_map(FILE* map_file, int scale){
 
     Map* map = malloc(sizeof(Map));
 
@@ -46,7 +49,7 @@ Map *read_map(FILE* map_file, int tile_size, int scale){
 
     rewind(map_file);
 
-    Vector2 margin = {(GetRenderWidth() - map->resolution.x * tile_size * scale)/2, (GetRenderHeight() - map->resolution.y * tile_size * scale)/2};
+    Vector2 margin = {(GetRenderWidth() - map->resolution.x * TILE_SIZE * scale)/2, (GetRenderHeight() - map->resolution.y * TILE_SIZE * scale)/2};
     
     map->enemies_quantity = 0;
     int max_enemy_count = map->resolution.x * map->resolution.y;
@@ -62,12 +65,12 @@ Map *read_map(FILE* map_file, int tile_size, int scale){
                 character = fgetc(map_file);
             }
             
-            if (character == 'p') map->spawn_pos = tileToPosition((Vector2){ x, y }, margin, tile_size * scale);
+            if (character == 'p') map->spawn_pos = tileToPosition((Vector2){ x, y }, margin, scale);
 
-            if (character == 'f') map->door_pos = tileToPosition((Vector2){ x, y }, margin, tile_size * scale);
+            if (character == 'f') map->door_pos = tileToPosition((Vector2){ x, y }, margin, scale);
 
             if (character == 'e') {
-                map->enemies_pos[map->enemies_quantity] = tileToPosition((Vector2){ x, y }, margin, tile_size * scale);
+                map->enemies_pos[map->enemies_quantity] = tileToPosition((Vector2){ x, y }, margin, scale);
                 map->enemies_quantity++;
             }
 
@@ -142,13 +145,13 @@ Map *read_map(FILE* map_file, int tile_size, int scale){
 
     for (int i = 0; i < map->collisions_quantity; i++){
 
-        Vector2 position = tileToPosition(collisions_positions[i], margin, tile_size * scale);
+        Vector2 position = tileToPosition(collisions_positions[i], margin, scale);
 
         map->collisions[i] = (Rectangle){
             (float)position.x,
             (float)position.y,
-            (float)collisions_sizes[i].x * tile_size * scale,
-            (float)collisions_sizes[i].y * tile_size * scale
+            (float)collisions_sizes[i].x * TILE_SIZE * scale,
+            (float)collisions_sizes[i].y * TILE_SIZE * scale
         };
             
     }
@@ -159,13 +162,13 @@ Map *read_map(FILE* map_file, int tile_size, int scale){
 
     for (int i = 0; i < map->ladders_quantity; i++){
 
-        Vector2 position = tileToPosition(ladders_positions[i], margin, tile_size * scale);
+        Vector2 position = tileToPosition(ladders_positions[i], margin, scale);
 
         map->ladders[i] = (Rectangle){
             (float)position.x,
             (float)position.y,
-            (float)ladders_sizes[i].x * tile_size * scale,
-            (float)ladders_sizes[i].y * tile_size * scale
+            (float)ladders_sizes[i].x * TILE_SIZE * scale,
+            (float)ladders_sizes[i].y * TILE_SIZE * scale
         };
 
     }
@@ -175,12 +178,12 @@ Map *read_map(FILE* map_file, int tile_size, int scale){
 
     map->render_texture = LoadRenderTexture(SCREEN_WIDTH, SCREEN_HEIGHT);
 
-    createMapTexture(map, margin, tile_size, scale);
+    createMapTexture(map, margin, scale);
 
     return map;
 }
 
-void createMapTexture(Map* map, Vector2 margin, int tile_size, int scale){
+void createMapTexture(Map* map, Vector2 margin, int scale){
 
     Texture2D tileset = LoadTexture("tileset.png");
 
@@ -192,42 +195,38 @@ void createMapTexture(Map* map, Vector2 margin, int tile_size, int scale){
         for (int x = 0; x < map->resolution.x; x++){
 
             char tile = map->tiles[y][x];
-            Vector2 position = tileToPosition((Vector2){x,y}, margin, tile_size * scale);
+            Vector2 position = tileToPosition((Vector2){x,y}, margin, scale);
             Rectangle source_rect = {16, 0, 16, 16};
-            Rectangle dest_rect = {position.x, position.y, tile_size * scale, tile_size * scale};
+            Rectangle dest_rect = {position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale};
             Vector2 origin = {0,0};
 
             switch (tile){
                 case 'z':
-                    source_rect.x = 16;
-                    DrawTexturePro(tileset, source_rect, dest_rect, origin, 0, WHITE);
+                    drawTile(position, tileset, getSpritePosition(1), scale);
                     break;
 
                 case 'e':
-                    DrawRectangle(position.x, position.y, tile_size * scale, tile_size * scale, RED);
+                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, RED);
                     break;
 
                 case 's':
-                    source_rect.x = 0;
-                    DrawTexturePro(tileset, source_rect, dest_rect, origin, 0, WHITE);
+                    drawTile(position, tileset, getSpritePosition(0), scale);
                     break;
 
                 case 'h':
-                    source_rect.x = 0;
-                    DrawTexturePro(tileset, source_rect, dest_rect, origin, 0, WHITE);
+                    drawTile(position, tileset, getSpritePosition(0), scale);
                     break;
                 
                 case 'd':
-                    source_rect.x = 0;
-                    DrawTexturePro(tileset, source_rect, dest_rect, origin, 0, WHITE);
+                    drawTile(position, tileset, getSpritePosition(0), scale);
                     break;
 
                 case 'f':
-                    DrawRectangle(position.x, position.y, tile_size * scale, tile_size * scale, BROWN);
+                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, BROWN);
                     break;
                 
                 case 'p':
-                    DrawRectangle(position.x, position.y, tile_size * scale, tile_size * scale, PINK);
+                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, PINK);
                     break;
 
                 default:
@@ -238,5 +237,45 @@ void createMapTexture(Map* map, Vector2 margin, int tile_size, int scale){
 
     EndTextureMode();
 
+
+}
+
+Map** create_maps(int scale, int* map_num){
+
+    Map** maps = (Map**)malloc(MAX_MAPS*sizeof(maps));
+
+    int map_exists = 1;
+
+
+	for (int i = 0; i < MAX_MAPS; i++){
+
+		maps[i] = (Map*)malloc(sizeof(Map));
+
+	}
+
+	do{
+
+		char map_name[10];
+
+		snprintf(map_name, sizeof(map_name), "%s%d", "mapa", (*map_num)+1);
+		strcat(map_name, ".txt");
+		
+		FILE* map_file = fopen(map_name, "r");
+
+		if (map_file == NULL){
+
+			map_exists = 0;
+
+		} else{
+
+			maps[*map_num] = read_map(map_file, scale);
+
+			(*map_num)++;
+
+		}
+
+	} while(map_exists);
+
+    return maps;
 
 }
