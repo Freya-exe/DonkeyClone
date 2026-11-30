@@ -64,8 +64,25 @@ int main()
 		}
 	}
 
-	Texture2D title_background = LoadTexture(BACKGROUNDS_PATH"background2.png");
-	Texture2D game_background = LoadTexture(BACKGROUNDS_PATH"background1.png");
+	Texture2D title_background1 = LoadTexture(BACKGROUNDS_PATH"title1.png");
+	Texture2D title_background2 = LoadTexture(BACKGROUNDS_PATH"title2.png");
+	Texture2D title_background3 = LoadTexture(BACKGROUNDS_PATH"title2.png");
+
+	Texture2D game_background1 = LoadTexture(BACKGROUNDS_PATH"game1.png");
+	Texture2D game_background2 = LoadTexture(BACKGROUNDS_PATH"game2.png");
+	Texture2D game_background3 = LoadTexture(BACKGROUNDS_PATH"game3.png");
+	Texture2D game_background4 = LoadTexture(BACKGROUNDS_PATH"game4.png");
+	Texture2D game_background5 = LoadTexture(BACKGROUNDS_PATH"game5.png");
+
+	float scroll_t1 = 0;
+	float scroll_t2 = 0;
+	float scroll_t3 = 0;
+
+	float scroll_g1 = 0;
+	float scroll_g2 = 0;
+	float scroll_g3 = 0;
+	float scroll_g4 = 0;
+	float scroll_g5 = 0;
 
 	srand(time(NULL));
 	
@@ -76,8 +93,22 @@ int main()
 		BeginDrawing();
 		ClearBackground(BLACK);
 
+		scroll_t1 -= 0.25;
+		scroll_t2 -= 0.5;
+		scroll_t3 -= 0.5;
+		if (scroll_t1 <= -title_background1.width*4) scroll_t1 = 0;
+		if (scroll_t2 <= -title_background2.width*4) scroll_t2 = 0;
+		if (scroll_t3 <= -title_background3.width*4) scroll_t3 = 0;
+
 		// draw background
-		DrawTextureEx(title_background, (Vector2){0,0}, 0, 4.0f, WHITE);
+		DrawTextureEx(title_background1, (Vector2){scroll_t1,0}, 0, 4.0f, WHITE);
+		DrawTextureEx(title_background1, (Vector2){title_background1.width*4 + scroll_t1, 0}, 0, 4.0f, WHITE);
+
+		DrawTextureEx(title_background2, (Vector2){scroll_t2, 20}, 0, 4.0f, WHITE);
+		DrawTextureEx(title_background2, (Vector2){title_background2.width*4 + scroll_t2, 20}, 0, 4.0f, WHITE);
+
+		DrawTextureEx(title_background3, (Vector2){scroll_t3, 40}, 0, 4.0f, WHITE);
+		DrawTextureEx(title_background3, (Vector2){title_background3.width*4 + scroll_t3, 40}, 0, 4.0f, WHITE);
 
 		switch (current_screen) {
 			case TITLE:
@@ -95,6 +126,11 @@ int main()
 					strcpy(inputBox->text, "");
 					inputBox->letterCount = 0;
 					cur_map = 0;
+					scroll_g1 = 0;
+					scroll_g2 = 0;
+					scroll_g3 = 0;
+					scroll_g4 = 0;
+					scroll_g5 = 0;
 				}
 
 				enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
@@ -119,7 +155,6 @@ int main()
 				break;
 
 			case GAMEPLAY:
-			
 				//reset variables
 				if(current_time == -1) {
 					current_time = GetTime();
@@ -130,15 +165,45 @@ int main()
 				strcpy(inputBox->text, "");
 				inputBox->letterCount = 0;
 
+				scroll_t1 = 0;
+				scroll_t2 = 0;
+				scroll_t3 = 0;
+
 				// draw background
-				DrawTextureEx(game_background, (Vector2){0,0}, 0, 1.0f, DARKPURPLE);
+				DrawTextureEx(game_background1, (Vector2){scroll_g1,0}, 0, 4.0f, DARKPURPLE);
+				DrawTextureEx(game_background1, (Vector2){game_background1.width*4 + scroll_g1,0}, 0, 4.0f, DARKPURPLE);
+
+				DrawTextureEx(game_background2, (Vector2){scroll_g2,10}, 0, 4.0f, DARKPURPLE);
+				DrawTextureEx(game_background2, (Vector2){game_background2.width*4 + scroll_g2,10}, 0, 4.0f, DARKPURPLE);
+
+				DrawTextureEx(game_background3, (Vector2){scroll_g3,10}, 0, 4.0f, DARKPURPLE);
+				DrawTextureEx(game_background3, (Vector2){game_background3.width*4 + scroll_g3,10}, 0, 4.0f, DARKPURPLE);
+
+				DrawTextureEx(game_background4, (Vector2){scroll_g4,20}, 0, 4.0f, DARKPURPLE);
+				DrawTextureEx(game_background4, (Vector2){game_background4.width*4 + scroll_g4,30}, 0, 4.0f, DARKPURPLE);
+
+				DrawTextureEx(game_background5, (Vector2){scroll_g5,20}, 0, 4.0f, DARKPURPLE);
+				DrawTextureEx(game_background5, (Vector2){game_background5.width*4 + scroll_g5,30}, 0, 4.0f, DARKPURPLE);
 
 				//pause
 				if (IsKeyPressed(KEY_TAB)) {
 					pause = !pause;
 				}
 				if (!pause) {
+					// handle background variables
+					scroll_g1 -= 0.25;
+					scroll_g2 -= 0.25;
+					scroll_g3 -= 0.50;
+					scroll_g4 -= 0.50;
+					scroll_g5 -= 1.00;
 
+					if (scroll_g1 <= -game_background1.width*4) scroll_g1 = 0;
+					if (scroll_g2 <= -game_background2.width*4) scroll_g2 = 0;
+					if (scroll_g3 <= -game_background3.width*4) scroll_g2 = 0;
+					if (scroll_g4 <= -game_background4.width*4) scroll_g4 = 0;
+					if (scroll_g5 <= -game_background5.width*4) scroll_g5 = 0;
+
+					//draw map
 					DrawTextureRec(maps[cur_map]->render_texture.texture,  (Rectangle){ 0, 0, (float)maps[cur_map]->render_texture.texture.width, -(float)maps[cur_map]->render_texture.texture.height }, (Vector2){ 0, 0 }, WHITE);	
 					
 					handlePlayerMovement(player, maps[cur_map], delta_time);
@@ -217,6 +282,10 @@ int main()
 				if (IsMusicStreamPlaying(current_music))
 					StopMusicStream(current_music);
 
+				scroll_t1 = 0;
+				scroll_t2 = 0;
+				scroll_t3 = 0;
+
 				rand_music_num = 1 + (rand() % (N_MUSIC - 1));
 				
 				// count time to finish the game
@@ -287,6 +356,13 @@ int main()
 				DrawText(voltar_msg, (SCREEN_WIDTH - MeasureText(voltar_msg, TAM_FONT))/2, SCREEN_HEIGHT - 50, TAM_FONT, FONT_COLOR);
 				if (IsKeyPressed(KEY_SPACE)) current_screen = TITLE;
 				if (IsKeyPressed(KEY_SPACE)) PlaySound(sounds[1]);
+
+				if (!IsMusicStreamPlaying(music[0])) {
+					PlayMusicStream(music[0]);
+					current_music = music[0];
+				}
+				UpdateMusicStream(current_music);
+
 				break;
 
 			case QUIT:
@@ -318,8 +394,15 @@ int main()
 	free(enemies);
 	free(maps);
 
-	UnloadTexture(title_background);
-	UnloadTexture(game_background);
+	UnloadTexture(title_background1);
+	UnloadTexture(title_background2);
+	UnloadTexture(title_background3);
+
+	UnloadTexture(game_background1);
+	UnloadTexture(game_background2);
+	UnloadTexture(game_background3);
+	UnloadTexture(game_background4);
+	UnloadTexture(game_background5);
 
 	for (int i = 0; i < MAX_SOUNDS; i++) {
 		UnloadSound(sounds[i]);

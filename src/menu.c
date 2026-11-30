@@ -39,7 +39,5 @@ void handleTitleMusic(Music music)
 	UpdateMusicStream(music);
 
 	if (IsKeyPressed(KEY_ONE)) StopMusicStream(music);
-	if (IsKeyPressed(KEY_TWO)) StopMusicStream(music);
 	if (IsKeyPressed(KEY_THREE)) StopMusicStream(music);
-	
 }
