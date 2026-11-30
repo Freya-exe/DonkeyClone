@@ -57,7 +57,7 @@ void drawInputBox(InputBox *inputBox)
 {
 	DrawRectangleRec(inputBox->box, LIGHTGRAY);
 	if (inputBox->mouseOnText) {
-		DrawRectangleLines(inputBox->box.x, inputBox->box.y, inputBox->box.width, inputBox->box.height, RED);
+		DrawRectangleLines(inputBox->box.x, inputBox->box.y, inputBox->box.width, inputBox->box.height, FONT_HIGHLIGHT);
 	} else {
 		DrawRectangleLines(inputBox->box.x, inputBox->box.y, inputBox->box.width, inputBox->box.height, DARKGRAY);
 	}

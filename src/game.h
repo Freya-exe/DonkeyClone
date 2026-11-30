@@ -27,6 +27,7 @@
 #define BACKGROUNDS_PATH "../resources/backgrounds/"
 
 #define FONT_COLOR DARKPURPLE
+#define FONT_HIGHLIGHT PURPLE
 
 typedef struct player {
 	Vector2 pos;
