@@ -61,5 +61,5 @@ void drawInputBox(InputBox *inputBox)
 	} else {
 		DrawRectangleLines(inputBox->box.x, inputBox->box.y, inputBox->box.width, inputBox->box.height, DARKGRAY);
 	}
-	DrawText(inputBox->text, inputBox->box.x + 5, inputBox->box.y + 5, TAM_FONT, MAROON);
+	DrawText(inputBox->text, inputBox->box.x + 5, inputBox->box.y + 5, TAM_FONT, FONT_COLOR);
 }

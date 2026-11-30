@@ -186,7 +186,7 @@ void createMapTexture(Map* map, Vector2 margin, int tile_size, int scale){
 
     BeginTextureMode(map->render_texture);
 
-    ClearBackground(BLACK);
+    //ClearBackground(BLACK);
 
     for (int y = 0; y < map->resolution.y; y++){
         for (int x = 0; x < map->resolution.x; x++){

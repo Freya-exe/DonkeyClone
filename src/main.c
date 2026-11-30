@@ -101,6 +101,9 @@ int main()
 		}
 	}
 
+	Texture2D title_background = LoadTexture(BACKGROUNDS_PATH"background2.png");
+	Texture2D game_background = LoadTexture(BACKGROUNDS_PATH"background1.png");
+
 	srand(time(NULL));
 	
 	int rand_music_num = 1 + (rand() % (N_MUSIC - 1));
@@ -110,7 +113,8 @@ int main()
 		BeginDrawing();
 		ClearBackground(BLACK);
 
-
+		// draw background
+		DrawTextureEx(title_background, (Vector2){0,0}, 0, 4.0f, WHITE);
 
 		switch (current_screen) {
 			case TITLE:
@@ -132,6 +136,7 @@ int main()
 
 				enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, tile_size, scale);
 
+
 				// reset positions 
 				player->pos = maps[cur_map]->spawn_pos;
 				for (int i = 0; i < maps[cur_map]->enemies_quantity; i++) {
@@ -147,6 +152,7 @@ int main()
 				handleTitleSounds(sounds);
 				drawMenu();
 
+
 				break;
 
 			case GAMEPLAY:
@@ -160,6 +166,10 @@ int main()
 				inputBox->done = 0;
 				strcpy(inputBox->text, "");
 				inputBox->letterCount = 0;
+
+				// draw background
+				DrawTextureEx(game_background, (Vector2){0,0}, 0, 1.0f, DARKPURPLE);
+
 				//pause
 				if (IsKeyPressed(KEY_TAB)) {
 					pause = !pause;
@@ -227,8 +237,8 @@ int main()
 
 					char pause_msg[] = "JOGO PAUSADO";
 					double pause_msg_size = MeasureText(pause_msg, TAM_FONT_BIG);
-					DrawText(pause_msg, (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 100, TAM_FONT_BIG, MAROON);
-					DrawText("[1] Continuar  [2] Menu  [3] Sair", (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 20, TAM_FONT, MAROON);
+					DrawText(pause_msg, (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 100, TAM_FONT_BIG, FONT_COLOR);
+					DrawText("[1] Continuar  [2] Menu  [3] Sair", (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 20, TAM_FONT, FONT_COLOR);
 					if (IsKeyPressed(KEY_ONE)) pause = 0;
 					if (IsKeyPressed(KEY_TWO)) current_screen = TITLE;
 					if (IsKeyPressed(KEY_THREE)) current_screen = QUIT;
@@ -266,10 +276,10 @@ int main()
 				if (winner) {
 					// handle input box
 					if (inputBox->done == 0 && (time_interval < ranking[TAM_RANKING - 1].time || empty_ranking_slots > 0)) {
-						DrawText("Novo recorde! Digite o seu nome:", 20, 20, TAM_FONT, MAROON);
+						DrawText("Novo recorde! Digite o seu nome:", 20, 20, TAM_FONT, FONT_COLOR);
 						checkInput(inputBox);
 						drawInputBox(inputBox);
-						DrawText("Aperte [ENTER] para enviar o seu nome", 20, 400, TAM_FONT, MAROON);
+						DrawText("Aperte [ENTER] para enviar o seu nome", 20, 400, TAM_FONT, FONT_COLOR);
 					} else {
 						current_screen = TITLE;
 					}
@@ -308,10 +318,10 @@ int main()
 				for (int i = 0; i < TAM_RANKING; i++) {
 					char msg[100];
 					sprintf(msg, "%s:\t\t%.2fs", ranking[i].name, ranking[i].time);
-					DrawText(msg, 20, i * 30, TAM_FONT, MAROON);
+					DrawText(msg, 20, i * 30, TAM_FONT, FONT_COLOR);
 				}
 				char *voltar_msg = "APERTE ESPACO PARA VOLTAR";
-				DrawText(voltar_msg, (SCREEN_WIDTH - MeasureText(voltar_msg, TAM_FONT))/2, SCREEN_HEIGHT - 50, TAM_FONT, MAROON);
+				DrawText(voltar_msg, (SCREEN_WIDTH - MeasureText(voltar_msg, TAM_FONT))/2, SCREEN_HEIGHT - 50, TAM_FONT, FONT_COLOR);
 				if (IsKeyPressed(KEY_SPACE)) current_screen = TITLE;
 				if (IsKeyPressed(KEY_SPACE)) PlaySound(sounds[1]);
 				break;
@@ -323,8 +333,10 @@ int main()
 		EndDrawing();
 	}
 	
+	// salvar ranking
 	writeRanking(ranking, TAM_RANKING);
 
+	// liberar memoria utilizada
 	free(inputBox->text);
 	free(inputBox);
 
@@ -343,6 +355,18 @@ int main()
 	free(enemies);
 	free(maps);
 
+	UnloadTexture(title_background);
+	UnloadTexture(game_background);
+
+	for (int i = 0; i < MAX_SOUNDS; i++) {
+		UnloadSound(sounds[i]);
+	}
+
+	for (int i = 0; i < MAX_MUSIC; i++) {
+		UnloadMusicStream(music[i]);
+	}
+
+	// fechar jogo
 	CloseAudioDevice();
 	CloseWindow();
 

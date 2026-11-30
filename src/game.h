@@ -24,6 +24,10 @@
 #define N_MUSIC 4
 #define AUDIO_VOLUME 0.2
 
+#define BACKGROUNDS_PATH "../resources/backgrounds/"
+
+#define FONT_COLOR DARKPURPLE
+
 typedef struct player {
 	Vector2 pos;
 	float size;
