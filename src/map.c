@@ -11,7 +11,7 @@
 #define MAX_MAPS 10
 #define TILE_SIZE 16
 
-Map *read_map(FILE* map_file, int scale){
+Map *read_map(FILE* map_file, Texture2D tileset, int scale){
 
     Map* map = malloc(sizeof(Map));
 
@@ -178,14 +178,12 @@ Map *read_map(FILE* map_file, int scale){
 
     map->render_texture = LoadRenderTexture(SCREEN_WIDTH, SCREEN_HEIGHT);
 
-    createMapTexture(map, margin, scale);
+    createMapTexture(map, tileset, margin, scale);
 
     return map;
 }
 
-void createMapTexture(Map* map, Vector2 margin, int scale){
-
-    Texture2D tileset = LoadTexture("tileset.png");
+void createMapTexture(Map* map, Texture2D tileset, Vector2 margin, int scale){
 
     BeginTextureMode(map->render_texture);
 
@@ -222,7 +220,7 @@ void createMapTexture(Map* map, Vector2 margin, int scale){
                     break;
 
                 case 'f':
-                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, BROWN);
+                    drawTile(position, tileset, getSpritePosition(7), scale);
                     break;
                 
                 case 'p':
@@ -240,7 +238,7 @@ void createMapTexture(Map* map, Vector2 margin, int scale){
 
 }
 
-Map** create_maps(int scale, int* map_num){
+Map** create_maps(Texture2D tileset, int scale, int* map_num){
 
     Map** maps = (Map**)malloc(MAX_MAPS*sizeof(maps));
 
@@ -268,7 +266,7 @@ Map** create_maps(int scale, int* map_num){
 
 		} else{
 
-			maps[*map_num] = read_map(map_file, scale);
+			maps[*map_num] = read_map(map_file, tileset, scale);
 
 			(*map_num)++;
 

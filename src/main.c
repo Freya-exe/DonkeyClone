@@ -38,6 +38,8 @@ int main()
 	
 	SetTargetFPS(TARGET_FPS);
 
+	Texture2D tileset = LoadTexture("tileset.png");
+
 	int current_screen = TITLE;
 	int winner = 0;
 	int quit = 0;
@@ -48,10 +50,13 @@ int main()
 	int cur_map = 0;
 	int map_num = 0;
 
-	Map** maps = create_maps(scale, &map_num);
+	Map** maps = create_maps(tileset, scale, &map_num);
 
 	Player* player = makePlayer(maps[cur_map]->spawn_pos, scale);
 	Enemy** enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
+
+	float timer_player = 0;
+	float timer_enemy = 0;
 
 	RankingItem* ranking = makeRanking(TAM_RANKING);
 	
@@ -66,7 +71,7 @@ int main()
 
 	Texture2D title_background1 = LoadTexture(BACKGROUNDS_PATH"title1.png");
 	Texture2D title_background2 = LoadTexture(BACKGROUNDS_PATH"title2.png");
-	Texture2D title_background3 = LoadTexture(BACKGROUNDS_PATH"title2.png");
+	Texture2D title_background3 = LoadTexture(BACKGROUNDS_PATH"title3.png");
 
 	Texture2D game_background1 = LoadTexture(BACKGROUNDS_PATH"game1.png");
 	Texture2D game_background2 = LoadTexture(BACKGROUNDS_PATH"game2.png");
@@ -208,7 +213,7 @@ int main()
 					
 					handlePlayerMovement(player, maps[cur_map], delta_time);
 					
-					drawPlayer(player);
+					drawPlayer(player, tileset, &timer_player, delta_time);
 
 					current_music = music[rand_music_num];
 
@@ -219,7 +224,7 @@ int main()
 					for (int i = 0; i < maps[cur_map]->enemies_quantity; i++)
 					{
 						handleEnemyMovement(enemies[i], maps[cur_map], delta_time);
-						drawEnemy(enemies[i]);
+						drawEnemy(enemies[i], tileset, &timer_enemy, delta_time);
 
 						if (checkOverlap(player->hitbox, enemies[i]->hitbox)) {
 							current_screen = ENDING;
@@ -236,7 +241,6 @@ int main()
 					// player e inimigos devem ir para suas posicoes iniciais do novo mapa...
 					if (checkOverlap(player->hitbox, (Rectangle){maps[cur_map]->door_pos.x, maps[cur_map]->door_pos.y, 16*scale, 16*scale}))
 					{
-						TraceLog(LOG_INFO, "Chegou na porta! x: %.2f, y: %.2f\n", maps[cur_map]->door_pos.x, maps[cur_map]->door_pos.y);
 
 						// ler o mapa se existe
 						if (cur_map < map_num) {
@@ -295,7 +299,6 @@ int main()
 					time_interval = end_time - current_time;
 					current_time = -1;
 				}
-				printf("Time interval: %.2fs\n", time_interval);
 				
 				
 				// reset positions

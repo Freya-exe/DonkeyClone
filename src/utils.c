@@ -2,6 +2,7 @@
 #include <math.h>
 #include "utils.h"
 #include <stdio.h>
+#include <time.h>
 
 #define TILE_SIZE 16
 
