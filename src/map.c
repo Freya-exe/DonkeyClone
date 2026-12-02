@@ -1,15 +1,5 @@
-#include <raylib.h>
 #include "game.h"
 #include "utils.h"
-#include <stdio.h>
-#include <string.h>
-#include <stdlib.h>
-#include "resource_dir.h"
-
-#define SCREEN_WIDTH 1920
-#define SCREEN_HEIGHT 1080
-#define MAX_MAPS 10
-#define TILE_SIZE 16
 
 Map *read_map(FILE* map_file, Texture2D tileset, int scale){
 

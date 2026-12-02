@@ -1,5 +1,7 @@
 #include <raylib.h>
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 
 #ifndef GAME_H
 #define GAME_H
@@ -8,6 +10,12 @@
 #define SCREEN_HEIGHT 1080
 
 #define TARGET_FPS 60
+
+#define MAX_MAPS 10
+#define TILE_SIZE 16
+
+#define ENTITY_SCALE 2
+#define FRAME_SPEED 0.3
 
 #define TAM_FONT 30
 #define TAM_FONT_BIG 60
@@ -25,6 +33,9 @@
 #define AUDIO_VOLUME 0.2
 
 #define BACKGROUNDS_PATH "../resources/backgrounds/"
+
+#define SCROLL_T_QTY 3
+#define SCROLL_G_QTY 5
 
 #define FONT_COLOR DARKPURPLE
 #define FONT_HIGHLIGHT PURPLE
@@ -98,11 +109,15 @@ void createMapTexture(Map* map, Texture2D tileset, Vector2 margin, int scale);
 
 void drawMenu();
 void handleScreenSelection(int *current_screen);
+void handlePause(int *current_screen, int* pause, Music* current_music);
 
+void drawTitleBackground(Texture2D* title_background, float* scroll);
+void drawGameBackground(Texture2D* game_background, float* scroll);
 void drawTile(Vector2 tile_position, Texture2D tileset, Vector2 src_position, int scale);
 void drawEntity(Rectangle entity_hitbox, Texture2D tileset, int dir, Vector2 src_position);
 void drawPlayer(Player* player, Texture2D tileset, float* timer, float delta_time);
 void drawEnemy(Enemy* enemy, Texture2D tileset, float* timer, float delta_time);
+
 void handlePlayerMovement(Player* p, Map* map, float delta_time);
 void handleEnemyMovement(Enemy* enemy, Map* map, float delta_time);
 

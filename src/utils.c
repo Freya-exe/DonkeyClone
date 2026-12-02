@@ -1,10 +1,4 @@
-#include <stdlib.h>
-#include <math.h>
 #include "utils.h"
-#include <stdio.h>
-#include <time.h>
-
-#define TILE_SIZE 16
 
 void free_map(Map* map){
 
@@ -27,6 +21,30 @@ void free_enemies(Enemy** enemies, int quantity){
 	}
 
 	free(enemies);
+
+}
+
+void unloadTextures(Texture2D* textures, int qty){
+
+	for (int i = 0; i < qty; i++){
+		UnloadTexture(textures[i]);
+	}
+
+}
+
+void unloadSounds(Sound* sounds, int qty){
+
+	for (int i = 0; i < qty; i++){
+		UnloadSound(sounds[i]);
+	}
+
+}
+
+void unloadMusic(Music* music, int qty){
+
+	for (int i = 0; i < qty; i++){
+		UnloadMusicStream(music[i]);
+	}
 
 }
 

@@ -1,12 +1,5 @@
-#include <raylib.h>
 #include "game.h"
 #include "utils.h"
-
-#define TILE_SIZE 16
-#define ENTITY_SCALE 2
-#define FRAME_SPEED 0.3
-
-
 
 void drawEntity(Rectangle entity_hitbox, Texture2D tileset, int dir, Vector2 src_position){
 
@@ -65,5 +58,37 @@ void drawTile(Vector2 tile_position, Texture2D tileset, Vector2 src_position, in
 
 
 	DrawTexturePro(tileset, src, dest, origin, 0, WHITE);
+
+}
+
+void drawTitleBackground(Texture2D* title_background, float* scroll){
+
+	DrawTextureEx(title_background[0], (Vector2){scroll[0],0}, 0, 4.0f, WHITE);
+	DrawTextureEx(title_background[0], (Vector2){title_background[0].width*4 + scroll[0], 0}, 0, 4.0f, WHITE);
+
+	DrawTextureEx(title_background[1], (Vector2){scroll[1], 20}, 0, 4.0f, WHITE);
+	DrawTextureEx(title_background[1], (Vector2){title_background[1].width*4 + scroll[1], 20}, 0, 4.0f, WHITE);
+
+	DrawTextureEx(title_background[2], (Vector2){scroll[2], 40}, 0, 4.0f, WHITE);
+	DrawTextureEx(title_background[2], (Vector2){title_background[2].width*4 + scroll[2], 40}, 0, 4.0f, WHITE);
+
+}
+
+void drawGameBackground(Texture2D* game_background, float* scroll){
+
+	DrawTextureEx(game_background[0], (Vector2){scroll[0],0}, 0, 4.0f, DARKPURPLE);
+	DrawTextureEx(game_background[0], (Vector2){game_background[0].width*4 + scroll[0],0}, 0, 4.0f, DARKPURPLE);
+
+	DrawTextureEx(game_background[1], (Vector2){scroll[1],10}, 0, 4.0f, DARKPURPLE);
+	DrawTextureEx(game_background[1], (Vector2){game_background[1].width*4 + scroll[1],10}, 0, 4.0f, DARKPURPLE);
+
+	DrawTextureEx(game_background[2], (Vector2){scroll[2],10}, 0, 4.0f, DARKPURPLE);
+	DrawTextureEx(game_background[2], (Vector2){game_background[2].width*4 + scroll[2],10}, 0, 4.0f, DARKPURPLE);
+
+	DrawTextureEx(game_background[3], (Vector2){scroll[3],20}, 0, 4.0f, DARKPURPLE);
+	DrawTextureEx(game_background[3], (Vector2){game_background[3].width*4 + scroll[3],30}, 0, 4.0f, DARKPURPLE);
+
+	DrawTextureEx(game_background[4], (Vector2){scroll[4],20}, 0, 4.0f, DARKPURPLE);
+	DrawTextureEx(game_background[4], (Vector2){game_background[4].width*4 + scroll[4],30}, 0, 4.0f, DARKPURPLE);
 
 }

@@ -41,3 +41,23 @@ void handleTitleMusic(Music music)
 	if (IsKeyPressed(KEY_ONE)) StopMusicStream(music);
 	if (IsKeyPressed(KEY_THREE)) StopMusicStream(music);
 }
+
+void handlePause(int *current_screen, int* pause, Music* current_music){
+
+	PauseMusicStream(*current_music);
+
+	char pause_msg[] = "JOGO PAUSADO";
+	double pause_msg_size = MeasureText(pause_msg, TAM_FONT_BIG);
+	
+	DrawText(pause_msg, (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 100, TAM_FONT_BIG, FONT_COLOR);
+	DrawText("[1] Continuar  [2] Menu  [3] Sair", (SCREEN_WIDTH - pause_msg_size) / 2.0, (SCREEN_HEIGHT)/2.0 - 20, TAM_FONT, FONT_COLOR);
+
+	if (IsKeyPressed(KEY_ONE)) *pause = 0;
+	if (IsKeyPressed(KEY_TWO)) *current_screen = TITLE;
+	if (IsKeyPressed(KEY_THREE)) *current_screen = QUIT;
+
+	// music
+	if (IsKeyPressed(KEY_ONE)) ResumeMusicStream(*current_music);
+	if (IsKeyPressed(KEY_TWO)) StopMusicStream(*current_music);
+
+}
