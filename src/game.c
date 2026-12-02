@@ -57,7 +57,9 @@ void drawEnemy(Enemy* enemy, Texture2D tileset, float* timer, float delta_time){
 
 void drawTile(Vector2 tile_position, Texture2D tileset, Vector2 src_position, int scale){
 
-	Rectangle src = {src_position.x, src_position.y, TILE_SIZE, TILE_SIZE};
+	int dir = (scale > 0) - (scale < 0);
+
+	Rectangle src = {src_position.x, src_position.y, TILE_SIZE * dir, TILE_SIZE};
 	Rectangle dest = {tile_position.x, tile_position.y, TILE_SIZE * scale, TILE_SIZE * scale};
 	Vector2 origin = { 0, 0 };
 

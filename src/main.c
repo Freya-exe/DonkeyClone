@@ -136,15 +136,15 @@ int main()
 					scroll_g3 = 0;
 					scroll_g4 = 0;
 					scroll_g5 = 0;
-				}
 
-				enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
+					enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, scale);
 
+					// reset positions 
+					player->pos = maps[cur_map]->spawn_pos;
+					for (int i = 0; i < maps[cur_map]->enemies_quantity; i++) {
+						enemies[i]->pos = enemies[i]->spawn_pos;
+					}
 
-				// reset positions 
-				player->pos = maps[cur_map]->spawn_pos;
-				for (int i = 0; i < maps[cur_map]->enemies_quantity; i++) {
-					enemies[i]->pos = enemies[i]->spawn_pos;
 				}
 
 				// music
@@ -396,6 +396,8 @@ int main()
 
 	free(enemies);
 	free(maps);
+
+	UnloadTexture(tileset);
 
 	UnloadTexture(title_background1);
 	UnloadTexture(title_background2);

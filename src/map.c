@@ -98,11 +98,22 @@ Map *read_map(FILE* map_file, Texture2D tileset, int scale){
     for (int y = 0; y < map->resolution.y; y++){
         for (int x = 0; x < map->resolution.x; x++){
 
-            if (map->tiles[y][x] == 'z') collision_size++;
-            
+            int is_platform = (map->tiles[y][x] == 'z' || map->tiles[y][x] == 'l' || map->tiles[y][x] == 'r');
+            int is_last_index = (x == map->resolution.x - 1);
+            int has_next_platform = (map->tiles[y][x+1] != 'z');
+
+            if (is_platform) collision_size++;         
 
             // complete the rect if there isnt a 'z' in the next position
-            if (collision_size != 0 && ((x == map->resolution.x - 1 && map->tiles[y][x] == 'z') || (x < map->resolution.x - 1 && map->tiles[y][x+1] != 'z'))){   
+            if (collision_size != 0 && ((is_last_index && is_platform) || (!is_last_index && has_next_platform))){   
+
+                if (collision_size >= 3){
+                    map->tiles[y][x] = 'r';
+                    map->tiles[y][x-collision_size+1] = 'l';
+                }else if (collision_size == 1){
+                    map->tiles[y][x] = 'u';
+                }
+                
 
                 collisions_positions[collision_count].x = (x - collision_size + 1);
                 collisions_positions[collision_count].y = y;
@@ -203,8 +214,16 @@ void createMapTexture(Map* map, Texture2D tileset, Vector2 margin, int scale){
                     drawTile(position, tileset, getSpritePosition(1), scale);
                     break;
 
-                case 'e':
-                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, RED);
+                case 'u':
+                    drawTile(position, tileset, getSpritePosition(9), scale);
+                    break;
+
+                case 'l':
+                    drawTile(position, tileset, getSpritePosition(8), -scale);
+                    break;
+
+                case 'r':
+                    drawTile(position, tileset, getSpritePosition(8), scale);
                     break;
 
                 case 's':
@@ -221,10 +240,6 @@ void createMapTexture(Map* map, Texture2D tileset, Vector2 margin, int scale){
 
                 case 'f':
                     drawTile(position, tileset, getSpritePosition(7), scale);
-                    break;
-                
-                case 'p':
-                    DrawRectangle(position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale, PINK);
                     break;
 
                 default:
