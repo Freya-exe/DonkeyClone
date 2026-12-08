@@ -1,3 +1,0 @@
-rm main
-make
-./main
