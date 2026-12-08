@@ -10,10 +10,10 @@
 
 void drawMenu()
 {
-	DrawText("DONKEY KONG MENU", MENU_X, MENU_Y, TAM_FONT, FONT_COLOR);
-	DrawText("1. NOVO JOGO", MENU_X, MENU_Y + 100, TAM_FONT, FONT_COLOR);
-	DrawText("2. RANKING",MENU_X, MENU_Y + 200, TAM_FONT, FONT_COLOR);
-	DrawText("3. SAIR", MENU_X, MENU_Y + 300, TAM_FONT, FONT_COLOR);
+	DrawOutlinedText("DONKEY KONG MENU", MENU_X, MENU_Y, TAM_FONT, FONT_COLOR, BLACK, 2);
+	DrawOutlinedText("1. NOVO JOGO", MENU_X, MENU_Y + 100, TAM_FONT, FONT_COLOR, BLACK, 2);
+	DrawOutlinedText("2. RANKING",MENU_X, MENU_Y + 200, TAM_FONT, FONT_COLOR, BLACK, 2);
+	DrawOutlinedText("3. SAIR", MENU_X, MENU_Y + 300, TAM_FONT, FONT_COLOR, BLACK, 2);
 }
 
 void handleScreenSelection(int *current_screen)

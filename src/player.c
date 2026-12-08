@@ -19,6 +19,7 @@ Player* makePlayer(Vector2 pos, int scale) {
 	p->facing_dir = 1;
 	p->can_climb = 0;
 	p->hitbox = (Rectangle){pos.x, pos.y, p->size, p->size};
+	p->tick = 0;
 	return p;
 
 }

@@ -25,13 +25,11 @@ Map *read_map(FILE* map_file, Texture2D tileset, int scale){
 
     }
 
-    // Map tiles
+    // Map tiles memory allocation
     map->tiles = (char**)malloc(map->resolution.y * sizeof(char*));
 
-    // failed to allocate memory
     if (map == NULL) return NULL;
 
-    // allocate memory for rows
     for (int i = 0; i < map->resolution.x; i++){
         map->tiles[i] = (char*)malloc(map->resolution.x * sizeof(char));
         if (map == NULL) return NULL;
@@ -39,6 +37,7 @@ Map *read_map(FILE* map_file, Texture2D tileset, int scale){
 
     rewind(map_file);
 
+    // Center map based on remaining space
     Vector2 margin = {(GetRenderWidth() - map->resolution.x * TILE_SIZE * scale)/2, (GetRenderHeight() - map->resolution.y * TILE_SIZE * scale)/2};
     
     map->enemies_quantity = 0;

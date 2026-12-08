@@ -32,6 +32,8 @@ Enemy** makeEnemies(Vector2* positions, int quantity, int scale){
             TILE_SIZE*scale
         };
 
+        enemies[i]->tick = 0;
+
     }
 
     return enemies;

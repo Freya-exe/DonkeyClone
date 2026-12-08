@@ -13,6 +13,7 @@
 
 #define MAX_MAPS 10
 #define TILE_SIZE 16
+#define SCALE 2
 
 #define ENTITY_SCALE 2
 #define FRAME_SPEED 0.3
@@ -34,11 +35,12 @@
 
 #define BACKGROUNDS_PATH "../resources/backgrounds/"
 
-#define SCROLL_T_QTY 3
-#define SCROLL_G_QTY 5
+#define SCROLL_TITLE_QTY 3
+#define SCROLL_GAME_QTY 5
 
 #define FONT_COLOR DARKPURPLE
 #define FONT_HIGHLIGHT PURPLE
+#define OUTLINE_COLOR BLACK
 
 typedef struct player {
 	Vector2 pos;
@@ -47,6 +49,7 @@ typedef struct player {
 	int facing_dir;
 	int can_climb;
 	Rectangle hitbox;
+	float tick;
 
 } Player;
 
@@ -90,6 +93,7 @@ typedef struct enemy
 	float size;
 	Vector2 velocity;
 	Rectangle hitbox;
+	float tick;
 
 } Enemy;
 
@@ -113,10 +117,12 @@ void handlePause(int *current_screen, int* pause, Music* current_music);
 
 void drawTitleBackground(Texture2D* title_background, float* scroll);
 void drawGameBackground(Texture2D* game_background, float* scroll);
+void move_parallax_weights(Texture2D* backgrounds, float* scroll, float* weights, int quantity);
 void drawTile(Vector2 tile_position, Texture2D tileset, Vector2 src_position, int scale);
 void drawEntity(Rectangle entity_hitbox, Texture2D tileset, int dir, Vector2 src_position);
-void drawPlayer(Player* player, Texture2D tileset, float* timer, float delta_time);
-void drawEnemy(Enemy* enemy, Texture2D tileset, float* timer, float delta_time);
+void drawPlayer(Player* player, Texture2D tileset, float delta_time);
+void drawEnemy(Enemy* enemy, Texture2D tileset, float delta_time);
+void DrawOutlinedText(const char *text, int pos_x, int pos_y, int font_size, Color color, Color outline_color, int outline_size);
 
 void handlePlayerMovement(Player* p, Map* map, float delta_time);
 void handleEnemyMovement(Enemy* enemy, Map* map, float delta_time);
