@@ -277,11 +277,40 @@ int main()
 
 					}
 				} else {
-
 					drawEndingScreen();
 
 					handleEndingSelection(&current_screen);
 					handleEndingSounds(sounds);
+
+					//reset variables
+					if(current_time == -1) {
+						current_time = GetTime();
+					}
+					free_enemies(enemies, maps[cur_map]->enemies_quantity);
+
+					pause = 0;
+					winner = 0;
+					updated_ranking = 0;
+					inputBox->done = 0;
+					strcpy(inputBox->text, "");
+					inputBox->letterCount = 0;
+					cur_map = 0;
+
+					for(int i = 0; i < SCROLL_TITLE_QTY; i++){
+						scroll_title[i] = 0;
+					}
+
+					for (int i = 0; i < SCROLL_GAME_QTY; i++){
+						scroll_game[i] = 0;
+					}
+
+					enemies = makeEnemies(maps[cur_map]->enemies_pos, maps[cur_map]->enemies_quantity, SCALE);
+
+					// reset positions 
+					player->pos = maps[cur_map]->spawn_pos;
+					for (int i = 0; i < maps[cur_map]->enemies_quantity; i++) {
+						enemies[i]->pos = enemies[i]->spawn_pos;
+					}
 				}
 
 				break;
