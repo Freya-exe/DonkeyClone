@@ -307,7 +307,7 @@ int main()
 				}
 
 				char *voltar_msg = "APERTE ESPACO PARA VOLTAR";
-				DrawOutlinedText(voltar_msg, (SCREEN_WIDTH - MeasureText(voltar_msg, TAM_FONT))/2, SCREEN_HEIGHT - 100, TAM_FONT, FONT_COLOR, OUTLINE_COLOR, 2);
+				DrawOutlinedText(voltar_msg, (SCREEN_WIDTH - MeasureText(voltar_msg, TAM_FONT))/2, SCREEN_HEIGHT - 250, TAM_FONT, FONT_COLOR, OUTLINE_COLOR, 2);
 				if (IsKeyPressed(KEY_SPACE)) current_screen = TITLE;
 				if (IsKeyPressed(KEY_SPACE)) PlaySound(sounds[1]);
 
