@@ -1,5 +1,9 @@
 #include "utils.h"
 
+
+/*
+	Cleanup functions
+*/
 void free_map(Map* map){
 
     for (int i = 0; i < map->resolution.x; i++)
@@ -48,6 +52,9 @@ void unloadMusic(Music* music, int qty){
 
 }
 
+/*
+	Transform grid position to coordinate position
+*/
 Vector2 tileToPosition(Vector2 coord, Vector2 margin, int scale){
 
     Vector2 position = {margin.x + coord.x * TILE_SIZE * scale, margin.y + coord.y * TILE_SIZE * scale};
@@ -56,18 +63,28 @@ Vector2 tileToPosition(Vector2 coord, Vector2 margin, int scale){
 	
 }
 
+/*
+	Get sprite coordinates on spritesheet based on number (left to right 0 - n)
+*/
 Vector2 getSpritePosition(int sprite_n){
 
 	return (Vector2){ ((TILE_SIZE + 2) * sprite_n) + 1, 1 };
 
 }
 
+/*
+	Check if a rectangle is withing bounds of eachother
+*/
 bool checkOverlap(Rectangle player, Rectangle target){
 
 	return (player.x < (target.x + target.width) && player.x > (target.x - player.width) && player.y < (target.y + target.height) && player.y > (target.y - player.height));
 
 }
 
+
+/*
+	Check if a ray is in collision of a rectangle
+*/
 bool checkRayCollision(Vector2 origin, Vector2 ray_dir, Rectangle target, Vector2* collision_point, Vector2* collision_normal, float* t_near_hit){
 
 	// linear equation for near and far contact times
@@ -117,6 +134,9 @@ bool checkRayCollision(Vector2 origin, Vector2 ray_dir, Rectangle target, Vector
 
 }
 
+/*
+	Check player collision with a rectangle
+*/
 bool checkPlayerCollision(Player* player, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time){
 
 	if (player->velocity.x == 0 && player->velocity.y == 0)
@@ -144,6 +164,9 @@ bool checkPlayerCollision(Player* player, Rectangle* target, Vector2* collision_
 
 }
 
+/*
+	Check enemy collision with a rectangle
+*/
 bool checkEnemyCollision(Enemy* enemy, Rectangle* target, Vector2* collision_point, Vector2* collision_normal, float* contact_time, float delta_time){
 
 	if (enemy->velocity.x == 0 && enemy->velocity.y == 0)

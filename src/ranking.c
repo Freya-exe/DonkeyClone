@@ -5,7 +5,11 @@
 #include "game.h"
 #include <string.h>
 
-int comp(const void *a, const void*b)
+
+/*
+	Compare two rankings
+*/
+int comp(const void *a, const void *b)
 {
 	const RankingItem *ra = a;
 	const RankingItem *rb = b;

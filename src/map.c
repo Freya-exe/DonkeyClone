@@ -76,6 +76,7 @@ Map *read_map(FILE* map_file, Texture2D tileset, int scale){
     int ladder_size = 0;
     int ladder_count = 0;
 
+    // chess pattern on the matrix = max quantity of collision bodies
     const int max_rects = ((int)(map->resolution.x * map->resolution.y) % 2) ? (map->resolution.x * map->resolution.y) / 2 + 1 : (map->resolution.x * map->resolution.y) / 2;
     
     Vector2* collisions_positions = (Vector2*)malloc(max_rects * sizeof(Vector2));
@@ -87,16 +88,19 @@ Map *read_map(FILE* map_file, Texture2D tileset, int scale){
     for (int y = 0; y < map->resolution.y; y++){
         for (int x = 0; x < map->resolution.x; x++){
 
+            // check for platform char (freedom to use hardwritten corners on file)
             int is_platform = (map->tiles[y][x] == 'z' || map->tiles[y][x] == 'l' || map->tiles[y][x] == 'r');
+
             int is_last_index = (x == map->resolution.x - 1);
             int has_next_platform = (map->tiles[y][x+1] != 'z');
 
-            if (is_platform) collision_size++;         
+            if (is_platform) collision_size++;        
 
             // complete the rect if there isnt a 'z' in the next position
             if (collision_size != 0 && ((is_last_index && is_platform) || (!is_last_index && has_next_platform))){   
 
-                if (collision_size >= 3){
+                // sprite corner decision based on platform size
+                if (collision_size >= 2){
                     map->tiles[y][x] = 'r';
                     map->tiles[y][x-collision_size+1] = 'l';
                 }else if (collision_size == 1){
@@ -187,16 +191,11 @@ void createMapTexture(Map* map, Texture2D tileset, Vector2 margin, int scale){
 
     BeginTextureMode(map->render_texture);
 
-    //ClearBackground(BLACK);
-
     for (int y = 0; y < map->resolution.y; y++){
         for (int x = 0; x < map->resolution.x; x++){
 
             char tile = map->tiles[y][x];
             Vector2 position = tileToPosition((Vector2){x,y}, margin, scale);
-            Rectangle source_rect = {16, 0, 16, 16};
-            Rectangle dest_rect = {position.x, position.y, TILE_SIZE * scale, TILE_SIZE * scale};
-            Vector2 origin = {0,0};
 
             switch (tile){
                 case 'z':
@@ -248,11 +247,8 @@ Map** create_maps(Texture2D tileset, int scale, int* map_num){
 
     int map_exists = 1;
 
-
 	for (int i = 0; i < MAX_MAPS; i++){
-
 		maps[i] = (Map*)malloc(sizeof(Map));
-
 	}
 
 	do{

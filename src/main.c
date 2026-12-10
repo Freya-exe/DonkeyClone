@@ -246,15 +246,14 @@ int main()
 				if (IsMusicStreamPlaying(current_music)) StopMusicStream(current_music);
 				rand_music_num = 1 + (rand() % (N_MUSIC - 1));
 				
-				// count time to finish the game
-
+				// Count time to finish the game
 				move_parallax_weights(title_background, scroll_title, title_parallax_weights, SCROLL_TITLE_QTY);
 				drawTitleBackground(title_background, scroll_title);
 
 
 				if (winner) {
 
-					// handle input box
+					// Handle input box
 					if (inputBox->done == 0 && (time_interval < ranking[TAM_RANKING - 1].time || empty_ranking_slots > 0)) {
 						DrawOutlinedText("Novo recorde! Digite o seu nome:", 20, 20, TAM_FONT, FONT_COLOR, OUTLINE_COLOR, 2);
 						checkInput(inputBox);
@@ -364,24 +363,24 @@ int main()
 		}
 		EndDrawing();
 	}
+
 	
-	// salvar ranking
+	
+	// Save ranking
 	writeRanking(ranking, TAM_RANKING);
 
-	// liberar memoria utilizada
+	// Free used memory
 	free(inputBox->text);
 	free(inputBox);
 
 	free(player);
 
+	for (int i = 0; i < maps[cur_map]->enemies_quantity; i++) {
+		free(enemies[i]);
+	}
+
 	for(int i = 0; i < map_qty; i++){
-
-		for (int i = 0; i < maps[i]->enemies_quantity; i++) {
-			free(enemies[i]);
-		}
-
 		free_map(maps[i]);
-
 	}
 
 	free(enemies);
