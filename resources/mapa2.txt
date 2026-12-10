@@ -1,8 +1,8 @@
                               
-         d  p   f      d      
+         d      f      d      
          hzzzzzzzzzzzzzh      
          h             h      
-     d   s             s   d  
+     d   s       e     s   d  
     zhzzzzzzzzzzzzzzzzzzzzzhz 
      h                     h  
      s     d        d      s  
@@ -14,16 +14,16 @@
         d              d     s
   zzzzzzhzzzzzzzzzzzzzzhzzzzzz
         h              h      
-        s     d        s e    
+   e    s     d        s e    
  zzzzzzzzzzzzzhzzzzzzzzzzzzz  
               h               
        d      s      d    h   
       zhzzzzzzzzzzzzzhz   s   
        h             h        
- d     s             s      d 
+ d     s       e     s      d 
  hzzzzzzzzzzzzzzzzzzzzzzzzzzh 
  h                          h 
- s        z                 s 
+ s      p z                 s 
 zzzzzzzzzzzzz   zzzzzzzzzzzzzz
                               
                               

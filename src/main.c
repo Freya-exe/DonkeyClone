@@ -1,6 +1,7 @@
 #include "resource_dir.h"
 #include "game.h"
 #include "utils.h"
+#include <raylib.h>
 #include <time.h>
 
 int main()
@@ -13,7 +14,7 @@ int main()
 	InputBox *inputBox = makeInputBox(150, 150, 500, 60, 20);
 
 	// Create the window and OpenGL context
-	InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Donkey Kong");
+	InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "MouseClimb");
 
 	TraceLog(LOG_INFO, "%s", "INITIALIZED WINDOW");
 
@@ -172,6 +173,15 @@ int main()
 
 					if (!IsMusicStreamPlaying(current_music)) PlayMusicStream(current_music);
 					UpdateMusicStream(current_music);
+
+					if (player->pos.y >= SCREEN_HEIGHT) {
+						current_screen = ENDING;
+						inputBox->done = 0;
+						strcpy(inputBox->text, "");
+						inputBox->letterCount = 0;
+						PlaySound(sounds[4]);
+						PlaySound(sounds[3]);
+					}
 
 					for (int i = 0; i < maps[cur_map]->enemies_quantity; i++)
 					{
